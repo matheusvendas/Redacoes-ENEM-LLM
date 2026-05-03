@@ -1,0 +1,9 @@
+venv/
+.venv/
+.env
+Artigo-extracao-informacao-LLM.pdf
+scaler_competencia5.pkl
+modelo_competencia5.pkl
+bases/
+docs/
+__pycache__/

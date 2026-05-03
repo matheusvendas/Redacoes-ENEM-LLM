@@ -1,0 +1,106 @@
+[
+    {
+        "id": 292,
+        "titulo": "O Brasil perdendo de 7 x1 pra um mosquito",
+        "classificacao": {
+            "raciocinio_interno": "A proposta de intervenção é extremamente vaga ('Todos nós temos que fazer nossa parte'). Não especifica quem é o agente de forma concreta, nem o meio pelo qual a ação será realizada. O efeito é genérico.",
+            "fere_direitos_humanos": "N",
+            "erro_ortografia": [
+                "mais (em vez de mas)",
+                "viam (em vez de vinham)",
+                "conscientiza",
+                "chycungunha"
+            ],
+            "possui_agente": 1,
+            "possui_acao": 0,
+            "possui_meio": 0,
+            "possui_efeito": 1,
+            "possui_detalhamento": 0
+        }
+    },
+    {
+        "id": 399,
+        "titulo": "Juízes da terra",
+        "classificacao": {
+            "raciocinio_interno": "Apresenta uma proposta baseada em valores ('respeito', 'ensinar desde o berço'). O agente é implícito (sociedade/família). Falta um meio prático de execução e um detalhamento técnico.",
+            "fere_direitos_humanos": "N",
+            "erro_ortografia": [
+                "heterogênio",
+                "entitulará",
+                "em sua massa"
+            ],
+            "possui_agente": 1,
+            "possui_acao": 2,
+            "possui_meio": 1,
+            "possui_efeito": 1,
+            "possui_detalhamento": 0
+        }
+    },
+    {
+        "id": 113,
+        "titulo": "Grade de estudos sem Educação Física e Artes?",
+        "classificacao": {
+            "raciocinio_interno": "Identifica o 'Governo' como agente e a 'manutenção das disciplinas' como ação. O efeito é socialmente relevante, mas o texto carece totalmente de uma explicação sobre COMO o governo faria isso (meio).",
+            "fere_direitos_humanos": "N",
+            "erro_ortografia": [
+                "á exclusão",
+                "ser ensinadas",
+                "maioria de jovens"
+            ],
+            "possui_agente": 2,
+            "possui_acao": 2,
+            "possui_meio": 0,
+            "possui_efeito": 2,
+            "possui_detalhamento": 0
+        }
+    },
+    {
+        "id": 425,
+        "titulo": "O recurso favorável",
+        "classificacao": {
+            "raciocinio_interno": "Proposta estruturada dividida entre Estado e Sociedade. Apresenta ações claras (investir em programas e participar de debates). O meio/modo aparece de forma sutil misturado ao objetivo.",
+            "fere_direitos_humanos": "N",
+            "erro_ortografia": [
+                "lhe dar (lidar)",
+                "á longo prazo"
+            ],
+            "possui_agente": 2,
+            "possui_acao": 2,
+            "possui_meio": 1,
+            "possui_efeito": 2,
+            "possui_detalhamento": 0
+        }
+    },
+    {
+        "id": 1841,
+        "titulo": "Uma vida fora da mamãe!",
+        "classificacao": {
+            "raciocinio_interno": "A intervenção foca na adoção como alternativa ao aborto. O agente (mãe) é identificado, mas a proposta carece de uma estrutura institucional (quem auxilia a mãe? qual o meio legal?).",
+            "fere_direitos_humanos": "N",
+            "erro_ortografia": [
+                "ai",
+                "posso (possa)",
+                "tem (têm)"
+            ],
+            "possui_agente": 2,
+            "possui_acao": 2,
+            "possui_meio": 0,
+            "possui_efeito": 2,
+            "possui_detalhamento": 0
+        }
+    },
+    {
+        "id": 969,
+        "titulo": "Consumismo: do social ao psicológico",
+        "classificacao": {
+            "raciocinio_interno": "Texto de alto nível. Propõe a educação infantil como solução. Embora o agente seja vago, a finalidade e o detalhamento do objetivo ('adultos autossuficientes') são bem construídos.",
+            "fere_direitos_humanos": "N",
+            "erro_ortografia": [],
+            "possui_agente": 1,
+            "possui_acao": 2,
+            "possui_meio": 0,
+            "possui_efeito": 2,
+            "possui_detalhamento": 2
+        }
+    }
+]
