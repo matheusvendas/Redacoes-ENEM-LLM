@@ -31,24 +31,36 @@ if os.path.exists(scaler_path):
     print(f"✓ Arquivo antigo removido: {scaler_path}")
 
 # Carrega o dataset
-df_ml = pd.read_csv("bases/resultado_final_consolidado.csv")
-df_original = pd.read_csv('bases/dataset_redacoes_tratado.csv')
+df_ml1 = pd.read_csv("bases/resultado_final_consolidado.csv")
+df_ml2 = pd.read_csv("bases/resultado_final_consolidado2.csv")
+df_ml3 = pd.read_csv("bases/resultado_final_consolidado3.csv")
+df_ml = pd.concat([df_ml1, df_ml2, df_ml3])
+df_original1 = pd.read_csv('bases/dataset_redacoes_tratado.csv')
+df_original2 = pd.read_csv('bases/dataset_redacoes_tratado2.csv')
+df_original3 = pd.read_csv('bases/dataset_redacoes_tratado3.csv')
+df_original = pd.concat([df_original1, df_original2, df_original3])
+df_ml = df_ml[df_ml['modelo_utilizado'] == 'openai/gpt-oss-120b']
+print(len(df_ml))
 
 # Renomeia 'id' de df_original para evitar conflito
 df_original = df_original.rename(columns={'id': 'id_dataset'})
 
 df_ml = df_ml.merge(df_original, left_on='id_original', right_on='id_dataset', how='inner')
+print(len(df_ml))
+
 
 print("\n1. EXPLORAÇÃO INICIAL DOS DADOS")
 print(f"   - Shape do dataset: {df_ml.shape}")
 print(f"   - Colunas disponíveis: {df_ml.columns.tolist()}")
 print(f"\n   Primeiras linhas:")
 print(df_ml.head())
+print(df_ml.columns)
 
-# Define as features (competência 5)
+# Define as features (competência 5 + métricas globais)
 features_comp5 = ['possui_agente', 'possui_acao', 'possui_meio', 'possui_efeito', 'possui_detalhamento']
+features_linguisticas = ['media_palavras_frase', 'diversidade_lexical']
 features_extra = ['num_paragrafos', 'num_palavras']  
-total_features = features_comp5 + features_extra
+total_features = features_comp5  + features_linguisticas + features_extra
 target = 'nota_total'  # Alternar para a coluna correta se necessário
 
 # Verifica se as colunas existem
@@ -292,7 +304,7 @@ for i in range(min(5, len(X_test))):
 # 11. FUNÇÃO PARA FAZER PREDIÇÕES
 # ============================================================================
 
-def predict_competencia5(agente, meio, acao, detalhamento, efeito, num_paragrafos=0, num_palavras=0):
+def predict_competencia5(agente, meio, acao, detalhamento, efeito, media_palavras_frase, diversidade_lexical, num_paragrafos=0, num_palavras=0):
     """
     Faz uma predição para a competência 5.
     
@@ -315,7 +327,7 @@ def predict_competencia5(agente, meio, acao, detalhamento, efeito, num_paragrafo
         model_loaded = pickle.load(f)
     
     # Cria array com as 7 features
-    features_array = np.array([[agente, acao, meio, efeito, detalhamento, num_paragrafos, num_palavras]])
+    features_array = np.array([[agente, acao, meio, efeito, detalhamento, media_palavras_frase, diversidade_lexical, num_paragrafos, num_palavras]])
     
     # Normaliza
     features_scaled = scaler_loaded.transform(features_array)
@@ -330,8 +342,10 @@ print("\n11. EXEMPLO DE USO DA FUNÇÃO DE PREDIÇÃO")
 print("-" * 70)
 
 # Tira valores do teste para exemplo
-amostra_exemplo = X_test.iloc[0]
-nota_real = y_test.iloc[0]
+amostra_exemplo = X_test.iloc[35]
+nota_real = y_test.iloc[35]
+
+print(amostra_exemplo)
 
 pred_exemplo = predict_competencia5(
     agente=amostra_exemplo.iloc[0],
@@ -339,8 +353,10 @@ pred_exemplo = predict_competencia5(
     meio=amostra_exemplo.iloc[2],
     efeito=amostra_exemplo.iloc[3],
     detalhamento=amostra_exemplo.iloc[4],
-    num_paragrafos=amostra_exemplo.iloc[5],
-    num_palavras=amostra_exemplo.iloc[6]
+    media_palavras_frase=amostra_exemplo.iloc[5],
+    diversidade_lexical=amostra_exemplo.iloc[6],
+    num_paragrafos=amostra_exemplo.iloc[7],
+    num_palavras=amostra_exemplo.iloc[8]
 )
 
 print(f"\n   Nota Real: {nota_real:.2f}")

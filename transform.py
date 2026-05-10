@@ -63,17 +63,26 @@ def cria_amostragens(treino=True, fs=False, retira_ids=False):
     if fs:
         df_final_fs = amostragem(df, notas_desejadas, n_each=1)
         colunas_finais_fs = ['id','titulo','texto_completo', 'num_paragrafos', 'num_palavras', 'nota_total', 'ultimo_paragrafo', 'media_palavras_frase', 'diversidade_lexical', 'media_palavras_paragrafo']
-        df_final_fs[colunas_finais_fs].reset_index(drop=True).reset_index(drop=True).to_csv(r'bases\dataset_redacoes_few_shot.csv', index=False)
+        df_final_fs[colunas_finais_fs].reset_index(drop=True).reset_index(drop=True).to_csv(r'bases\dataset_redacoes_few_shot2.csv', index=False)
 
 
     # treinar modelo
     if treino:
         if retira_ids:
-            ids = df_final_fs['id'].tolist()
+            if fs:
+                ids_fs = df_final_fs['id'].tolist()
+            else:
+                fs_dataset = pd.read_csv('bases\dataset_redacoes_few_shot.csv')
+                ids_fs = fs_dataset['id'].unique().tolist()
+            processados1 = pd.read_csv('bases\\resultado_final_consolidado.csv')
+            processados2 = pd.read_csv('bases\\resultado_final_consolidado2.csv')
+            processados = pd.concat([processados1, processados2])
+            ids_ja_processados = processados['id_original'].unique().tolist()
+            ids = ids_fs + ids_ja_processados
         else:
             ids = None
         df_final = amostragem(df, notas_desejadas, n_each=10, ids_retirados=ids)
         colunas_finais = ['id','titulo','texto_completo', 'num_paragrafos', 'num_palavras', 'nota_total', 'ultimo_paragrafo', 'media_palavras_frase', 'diversidade_lexical']
-        df_final[colunas_finais].reset_index(drop=True).reset_index(drop=True).to_csv(r'bases\dataset_redacoes_tratado.csv', index=False)
+        df_final[colunas_finais].reset_index(drop=True).reset_index(drop=True).to_csv(r'bases\dataset_redacoes_tratado3.csv', index=False)
 
-cria_amostragens(treino=True, fs=True, retira_ids=True)
+cria_amostragens(treino=True, fs=False, retira_ids=True)

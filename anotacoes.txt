@@ -1,0 +1,1 @@
+corrigir problema na adição das features globais. Acontece em df_clean = df_ml[total_features + [target]].dropna()
